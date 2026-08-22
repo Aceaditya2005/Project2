@@ -325,7 +325,8 @@ def pipeline_status():
 
 # ─── Static File Serving ──────────────────────────────────────────────────────
 
-FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+FRONTEND_DIR = os.path.join(ROOT_DIR, "frontend") if os.path.isfile(os.path.join(ROOT_DIR, "frontend", "index.html")) else ROOT_DIR
 CSS_DIR = os.path.join(FRONTEND_DIR, "css")
 JS_DIR  = os.path.join(FRONTEND_DIR, "js")
 
@@ -345,3 +346,4 @@ if os.path.isdir(FRONTEND_DIR):
         if os.path.isfile(target):
             return FileResponse(target)
         return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+
